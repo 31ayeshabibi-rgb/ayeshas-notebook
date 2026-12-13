@@ -1,0 +1,55 @@
+# 📓 Note AI
+
+A NotebookLM-style research assistant built with **Streamlit** and the **Groq API** (`openai/gpt-oss-20b`).
+
+Add your sources, then chat with them, generate study material, and turn them into a video script + storyboard.
+
+## ✨ Features
+
+| Tab | What it does |
+|---|---|
+| 💬 **Chat & Guide** | Auto "source guide" (summary, key topics, suggested questions) + chat grounded in your sources with `[S1]`-style citations |
+| 🎛️ **Studio** | One-click Briefing Doc, Study Guide, FAQ, Timeline, Mind Map outline, Podcast Script, Quiz, Flashcards, Glossary, or your own custom prompt |
+| 📚 **Sources** | Add PDF, DOCX, TXT, web URLs, YouTube transcripts, or pasted text. Toggle, preview, and remove sources |
+| 🎬 **Video Overview** | Narrated video script + scene-by-scene storyboard (visuals, camera, on-screen text, timing) with downloads |
+
+## 📁 Project structure
+
+```
+note-ai/
+├── app.py
+├── requirements.txt
+└── README.md
+```
+
+## 🚀 Run locally
+
+```bash
+pip install -r requirements.txt
+mkdir .streamlit
+echo 'GROQ_API_KEY = "gsk_your_key_here"' > .streamlit/secrets.toml
+streamlit run app.py
+```
+
+Get a free key at <https://console.groq.com/keys>.
+
+## ☁️ Deploy on Streamlit Community Cloud
+
+1. Push `app.py`, `requirements.txt`, and `README.md` to a GitHub repo.
+2. Go to <https://share.streamlit.io> → **New app** → pick the repo, branch `main`, main file `app.py`.
+3. Open **Advanced settings → Secrets** and paste:
+
+   ```toml
+   GROQ_API_KEY = "gsk_your_key_here"
+   ```
+4. Click **Deploy**.
+
+> ⚠️ Never commit `.streamlit/secrets.toml` to GitHub. Add it to `.gitignore`.
+
+## 📝 Notes
+
+- **Context size:** Groq's free tier has per-minute token limits. If you see a rate-limit or "request too large" error, lower **Context size** in the sidebar.
+- **Chat retrieval:** For chat, Note AI picks the most relevant chunks from your active sources (keyword scoring). Studio and Video Overview sample evenly across all active sources.
+- **YouTube:** Works for videos that have captions. Cloud hosts are sometimes blocked by YouTube; if that happens, paste the transcript into the **Paste text** box instead.
+- **Scanned PDFs:** Image-only PDFs have no extractable text (no OCR).
+- **Storage:** Sources and chats live in the session only and are cleared when the page is refreshed.
